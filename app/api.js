@@ -26,9 +26,8 @@ async function request(path, options = {}) {
   return response;
 }
 
-// --------------------------------------------------------------------
-// USUARIOS (Endpoints CRUD y Reportes)
-// --------------------------------------------------------------------
+//USUARIOS (Endpoints CRUD y Reportes)
+
 const obtenerUsuarios = () => request("/Usuario/getAll");
 const obtenerUsuario = (id) => request(`/Usuario/getUsuario/${id}`); 
 const crearUsuarioEstandar = (datos) =>
@@ -37,7 +36,7 @@ const crearUsuarioPremium = (datos) =>
   request("/Usuario/postUsuarioPremium", { method: "POST", body: JSON.stringify(datos) });
 const modificarUsuario = (id, datos) => 
   request(`/Usuario/updateUsuario/${id}`, { method: "PUT", body: JSON.stringify(datos) });
-const modificarUsuarioPremium = (id, datos) => // <-- Lógica Premium
+const modificarUsuarioPremium = (id, datos) => 
   request(`/Usuario/updateUsuarioPremium/${id}`, { method: "PUT", body: JSON.stringify(datos) });
 const eliminarUsuario = (id) => 
   request(`/Usuario/deleteUsuario/${id}`, { method: "DELETE" });
@@ -45,10 +44,8 @@ const eliminarUsuario = (id) =>
 const getUsuariosPorFecha = (fecha) => request(`/Usuario/listarPorFecha?fecha=${fecha}`); 
 const getReproduccionesPorUsuario = (usuarioId) => request(`/Usuario/reproducciones/${usuarioId}`); 
 
+//CONTENIDOS (Endpoints CRUD y Reportes)
 
-// --------------------------------------------------------------------
-// CONTENIDOS (Endpoints CRUD y Reportes)
-// --------------------------------------------------------------------
 const obtenerContenidos = () => request("/Contenido/getAll");
 const obtenerContenido = (codigo) => request(`/Contenido/getContenido/${codigo}`); 
 const crearContenido = (datos) => 
@@ -63,10 +60,8 @@ const getPromedioCalificaciones = (codigo) => request(`/Contenido/reporte/califi
 const getContenidosReproducidosEnFecha = (fecha) => request(`/Contenido/reporte/reproducidosEnFecha?fecha=${fecha}`);
 const getPrecioPersonalizado = (codigoContenido, usuarioId) => request(`/Contenido/precio/${codigoContenido}?usuarioId=${usuarioId}`);
 
+//REPRODUCCIONES
 
-// --------------------------------------------------------------------
-// REPRODUCCIONES
-// --------------------------------------------------------------------
 const obtenerReproducciones = () => request("/Reproduccion/getAll");
 
 export { 

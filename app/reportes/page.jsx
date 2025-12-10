@@ -10,18 +10,17 @@ import {
   getPrecioPersonalizado
 } from '../api'; 
 
-// Datos de prueba basados en los datos que me pasaste:
+//Datos de prueba:
 const DEFAULT_TEST_DATA = {
     nReproducciones: 4, 
     fechaRegistro: '2025-01-01', 
     usuarioReproduccionId: 2, 
     contenidoPromedioCodigo: 2, 
     fechaReproduccion: '2025-03-20',
-    precioContenidoCodigo: 2, // "La Última Frontera" (10.99)
-    precioUsuarioId: 2 // Juan Pérez (Premium)
+    precioContenidoCodigo: 2, //"La Última Frontera" (10.99)
+    precioUsuarioId: 2 //Juan Pérez (Premium)
 };
 
-// Componente para agrupar visualmente cada reporte
 const ReportCard = ({ title, endpoint, children }) => (
     <div className="card space-y-4">
         <h2 className="text-xl font-semibold text-blue-700">{title}</h2>
@@ -46,7 +45,7 @@ export default function ReportesPage() {
 
         try {
             const result = await apiCall(...args);
-            // Intenta parsear a JSON si es una respuesta de lista, sino, lo deja como string/number
+            //Intenta parsear a JSON si es una respuesta de lista, sino, lo deja como string/number
             let parsedResult = result;
             try {
                 if (typeof result === 'string' && (result.startsWith('[') || result.startsWith('{'))) {
@@ -55,7 +54,7 @@ export default function ReportesPage() {
                     parsedResult = parseFloat(result);
                 }
             } catch (e) {
-                // No es JSON, se queda como string.
+                //No es JSON, se queda como string.
             }
             
             setResults(prev => ({ ...prev, [reportName]: parsedResult }));
@@ -69,7 +68,7 @@ export default function ReportesPage() {
         }
     };
     
-    // Helper para mostrar el resultado, ya sea texto o JSON
+    //Helper para mostrar el resultado, ya sea texto o JSON
     const renderResult = (reportName) => {
         const result = results[reportName];
         const error = results[`${reportName}Error`];
@@ -77,15 +76,15 @@ export default function ReportesPage() {
         if (loading[reportName]) return <p className="text-yellow-600">Cargando reporte...</p>;
         if (error) return <p className="text-red-600 font-medium">Error: {error}</p>;
         
-        // La verificación explícita de null/undefined evita el TypeError
+        //La verificación explícita de null/undefined evita el TypeError
         if (result === null || result === undefined) return <p className="text-gray-500">Presiona 'Ejecutar' para ver el resultado.</p>;
 
-        // Si es string o número (como los promedios o precios)
+        //Si es string o número (como los promedios o precios)
         if (typeof result === 'string' || typeof result === 'number') {
             return <pre className="bg-gray-100 p-3 rounded text-sm whitespace-pre-wrap">{result}</pre>;
         }
         
-        // Si es un array de objetos (listas de Usuarios/Contenidos/Reproducciones)
+        //Si es un array de objetos (listas de Usuarios/Contenidos/Reproducciones)
         return (
             <div className="text-sm space-y-2">
                 <p className="font-semibold">Resultados ({result.length} elementos):</p>

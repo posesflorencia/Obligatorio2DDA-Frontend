@@ -21,7 +21,7 @@ export default function EditarContenidoPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // 1. Cargar datos del contenido existente (GET)
+  //Cargar datos del contenido existente (GET)
   useEffect(() => {
     if (!codigo) {
       setError("Código de contenido no proporcionado");

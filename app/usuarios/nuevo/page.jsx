@@ -2,15 +2,15 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { crearUsuarioEstandar, crearUsuarioPremium } from '../../api'; // <<-- RUTA CORREGIDA
+import { crearUsuarioEstandar, crearUsuarioPremium } from '../../api'; 
 
 export default function NuevoUsuarioPage() {
   const router = useRouter();
   const [formData, setFormData] = useState({
     nombreCompleto: '',
     correoElectronico: '',
-    fechaRegistro: new Date().toISOString().split('T')[0], // Formato YYYY-MM-DD
-    tipoUsuario: 'Estándar', // Estado para controlar qué tipo crear
+    fechaRegistro: new Date().toISOString().split('T')[0], //Formato YYYY-MM-DD
+    tipoUsuario: 'Estándar', //Estado para controlar qué tipo crear
     fechaInicioMembresiaPremium: new Date().toISOString().split('T')[0], 
   });
   const [loading, setLoading] = useState(false);
@@ -20,7 +20,7 @@ export default function NuevoUsuarioPage() {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     
-    // Lógica para inicializar la fecha Premium cuando se cambia el tipo
+    //Lógica para inicializar la fecha Premium cuando se cambia el tipo
     if (name === 'tipoUsuario' && value === 'Premium') {
         setFormData(prev => ({ ...prev, fechaInicioMembresiaPremium: new Date().toISOString().split('T')[0] }));
     }
@@ -31,7 +31,7 @@ export default function NuevoUsuarioPage() {
     setLoading(true);
     setError('');
     
-    // Separamos el tipo de usuario y el campo Premium para estructurar el DTO correcto
+    //Separamos el tipo de usuario y el campo Premium para estructurar el DTO correcto
     const { tipoUsuario, fechaInicioMembresiaPremium, ...baseData } = formData;
     
     try {
@@ -44,7 +44,7 @@ export default function NuevoUsuarioPage() {
             alert("Usuario Estándar creado con éxito!");
         }
 
-        router.push('/usuarios'); // Redirige a la lista
+        router.push('/usuarios'); //Redirige a la lista
     } catch (err) {
       setError(err.message || 'No se pudo crear el usuario');
     } finally {

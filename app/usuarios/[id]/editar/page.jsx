@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-// La ruta es ../../../api
 import { obtenerUsuario, modificarUsuario, modificarUsuarioPremium } from '../../../api'; 
 
 export default function EditarUsuarioPage() {
@@ -14,13 +13,13 @@ export default function EditarUsuarioPage() {
     nombreCompleto: '',
     correoElectronico: '',
     fechaRegistro: '',
-    fechaInicioMembresiaPremium: null, // Incluimos el campo Premium en el estado
+    fechaInicioMembresiaPremium: null, 
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [initialData, setInitialData] = useState(null); 
 
-  // 1. Cargar datos del usuario existente (GET)
+  //Cargar datos del usuario existente (GET)
   useEffect(() => {
     if (!id) {
       setError("ID de usuario no proporcionado");
@@ -32,7 +31,7 @@ export default function EditarUsuarioPage() {
 
     obtenerUsuario(userId)
       .then(data => {
-        // Formatear las fechas a YYYY-MM-DD
+        //Formatear las fechas a YYYY-MM-DD
         const formattedRegDate = data.fechaRegistro ? new Date(data.fechaRegistro).toISOString().split('T')[0] : '';
         const formattedPremDate = data.fechaInicioMembresiaPremium ? new Date(data.fechaInicioMembresiaPremium).toISOString().split('T')[0] : null;
 
@@ -40,7 +39,7 @@ export default function EditarUsuarioPage() {
             nombreCompleto: data.nombreCompleto,
             correoElectronico: data.correoElectronico,
             fechaRegistro: formattedRegDate,
-            fechaInicioMembresiaPremium: formattedPremDate, // <-- Carga el valor si existe
+            fechaInicioMembresiaPremium: formattedPremDate, //Carga el valor si existe
         };
         setFormData(dataToEdit);
         setInitialData(data); 
@@ -71,7 +70,7 @@ export default function EditarUsuarioPage() {
         return;
     }
     
-    // Preparamos los datos base para enviar
+    //Preparamos los datos base para enviar
     const baseData = {
         nombreCompleto: formData.nombreCompleto,
         correoElectronico: formData.correoElectronico,
@@ -80,7 +79,7 @@ export default function EditarUsuarioPage() {
 
     try {
         if (initialData.tipoUsuario === 'Premium') {
-            // Llama al endpoint de modificación Premium con los 4 campos
+            //Llama al endpoint de modificación Premium con los 4 campos
             const premiumData = { 
                 ...baseData, 
                 fechaInicioMembresiaPremium: formData.fechaInicioMembresiaPremium 
@@ -89,7 +88,7 @@ export default function EditarUsuarioPage() {
             alert(`Usuario Premium ${formData.nombreCompleto} modificado con éxito!`);
 
         } else {
-            // Llama al endpoint de modificación general/estándar
+            //Llama al endpoint de modificación general/estándar
             await modificarUsuario(id, baseData);
             alert(`Usuario ${formData.nombreCompleto} modificado con éxito!`);
         }
